@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  api-gateway:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+      target: runner
+    container_name: llm-api-gateway-dev
+    ports:
+      - "${PORT:-3000}:3000"
+    volumes:
+      - ./data:/app/data
+      - ../backend/src:/app/src:ro
+    environment:
+      - NODE_ENV=development
+      - DATABASE_URL=/app/data/data.db
+      - PORT=3000
+      - OIDC_ISSUER=${OIDC_ISSUER:-https://accounts.google.com}
+      - OIDC_CLIENT_ID=${OIDC_CLIENT_ID:-your-client-id}
+      - OIDC_CLIENT_SECRET=${OIDC_CLIENT_SECRET:-your-client-secret}
+      - OIDC_REDIRECT_URI=${OIDC_REDIRECT_URI:-http://localhost:3000/auth/callback}
+      - JWT_SECRET=${JWT_SECRET:-dev-secret-change-in-production}
+    restart: unless-stopped

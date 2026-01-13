@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Environment files
+.env
+.env.*
+.dev.vars
+
+# Wrangler config (contains sensitive data)
+backend/wrangler.toml
+backend/.wrangler/
+
+# Database files
+*.db
+*.db-journal
+
+# Logs
+*.log
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Lock files (optional, can be included if needed)
+# pnpm-lock.yaml
+# package-lock.json
+
+# Secret documentation (for internal use only)
+secret.md
+
+temps/

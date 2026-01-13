@@ -1,0 +1,23 @@
+name = "tiny-api-hub"
+main = "src/adapters/cloudflare/index.ts"
+compatibility_date = "2024-12-01"
+
+[triggers]
+crons = ["0 0 * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "tiny-api-hub"
+database_id = "your-d1-database-id"  # 替换为你的 D1 数据库 ID
+
+[vars]
+OIDC_ISSUER = "https://your-oidc-provider.com"  # 替换为你的 OIDC 提供商
+OIDC_CLIENT_ID = "your-client-id"               # 替换为你的客户端 ID
+OIDC_REDIRECT_URI = "https://your-api-domain.com/auth/callback"  # 替换为你的回调地址
+FRONTEND_URL = "https://your-frontend-domain.com"  # 替换为你的前端地址
+LOG_FULL_REQUEST = "false"  # 是否记录完整请求/响应体
+LOG_RETENTION_DAYS = "30"   # 日志保留天数
+
+# Secrets (set via wrangler secret put):
+# - OIDC_CLIENT_SECRET
+# - JWT_SECRET
